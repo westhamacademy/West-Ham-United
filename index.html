@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>West Ham Academy Signup Dashboard</title>
+<style>
+body { font-family: Arial, sans-serif; background:#111; color:#fff; margin:0; }
+header { background:#7A263A; padding:15px; text-align:center; font-size:24px; font-weight:bold; }
+.container { padding:20px; }
+form { background:#1c1c1c; padding:15px; border-radius:8px; margin-bottom:20px; }
+input, select { width:100%; padding:10px; margin:8px 0; border:none; border-radius:5px; }
+button { background:#7A263A; color:#fff; padding:10px; border:none; width:100%; cursor:pointer; }
+table { width:100%; border-collapse:collapse; margin-top:20px; }
+th, td { padding:10px; border-bottom:1px solid #333; text-align:left; }
+th { background:#222; }
+</style>
+</head>
+<body>
+<header>West Ham Academy Trials Dashboard</header>
+<div class="container">
+
+<form id="signupForm">
+<h3>Player Signup</h3>
+<input type="text" id="name" placeholder="Full Name" required>
+<input type="number" id="age" placeholder="Age" required>
+<select id="position">
+<option value="">Select Position</option>
+<option>Forward</option>
+<option>Midfielder</option>
+<option>Defender</option>
+<option>Goalkeeper</option>
+</select>
+<input type="text" id="club" placeholder="Current Club">
+<button type="submit">Submit</button>
+</form>
+
+<h3>Registered Players</h3>
+<table id="playersTable">
+<thead>
+<tr>
+<th>Name</th>
+<th>Age</th>
+<th>Position</th>
+<th>Club</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+
+</div>
+
+<script>
+const form = document.getElementById('signupForm');
+const table = document.getElementById('playersTable').querySelector('tbody');
+
+let players = JSON.parse(localStorage.getItem('players')) || [];
+
+function renderTable() {
+    table.innerHTML = '';
+    players.forEach(player => {
+        const row = `<tr>
+            <td>${player.name}</td>
+            <td>${player.age}</td>
+            <td>${player.position}</td>
+            <td>${player.club}</td>
+        </tr>`;
+        table.innerHTML += row;
+    });
+}
+
+form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const player = {
+        name: document.getElementById('name').value,
+        age: document.getElementById('age').value,
+        position: document.getElementById('position').value,
+        club: document.getElementById('club').value
+    };
+
+    players.push(player);
+    localStorage.setItem('players', JSON.stringify(players));
+
+    form.reset();
+    renderTable();
+});
+
+renderTable();
+</script>
+
+</body>
+</html>
